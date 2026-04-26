@@ -96,9 +96,7 @@ The `Build & Release` GitHub Action builds the installer on `windows-latest` and
 
 If Clippy saves you time and you'd like to say thanks:
 
-- **PayPal**: [paypal.me/YOURUSER](https://paypal.me/YOURUSER)
-
-Replace `YOURUSER` in `main.js` (`DONATE_URL`), `.github/FUNDING.yml`, and this README before publishing.
+- **PayPal**: [paypal.me/sgold12](https://paypal.me/sgold12)
 
 ## License
 

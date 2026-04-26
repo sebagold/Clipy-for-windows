@@ -1,6 +1,6 @@
 # Renders the "Sponsor" button on the GitHub repository page.
-# Swap YOURUSER with your real PayPal handle (or remove the line and use a different platform).
-custom: ['https://paypal.me/YOURUSER']
+# Swap sgold12 with your real PayPal handle (or remove the line and use a different platform).
+custom: ['https://paypal.me/sgold12']
 
 # Optional alternative platforms — uncomment whichever you use.
 # github:        [yourusername]

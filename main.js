@@ -7,7 +7,7 @@ const {
 } = require('electron');
 
 // Replace with your own PayPal link / sponsor URL.
-const DONATE_URL = 'https://paypal.me/YOURUSER';
+const DONATE_URL = 'https://paypal.me/sgold12';
 const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
