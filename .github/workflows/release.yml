@@ -37,13 +37,9 @@ jobs:
 
       - name: Build installer
         shell: pwsh
-        run: |
-          # Tee stdout/stderr to build.log so failures are downloadable as artifacts.
-          npm run build 2>&1 | Tee-Object -FilePath build.log
-        continue-on-error: true
+        run: npm run build 2>&1 | Tee-Object -FilePath build.log
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-          DEBUG: 'electron-builder'
 
       - name: Upload build log (always, even on failure)
         if: always()
@@ -51,14 +47,6 @@ jobs:
         with:
           name: build-log
           path: build.log
-
-      - name: Fail if build did not produce an installer
-        shell: pwsh
-        run: |
-          if (-not (Test-Path 'dist/*.exe')) {
-            Write-Error "No installer produced. See build-log artifact."
-            exit 1
-          }
 
       - name: Generate SHA-256 checksums
         shell: pwsh

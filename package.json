@@ -1,6 +1,6 @@
 {
   "name": "clippy",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "description": "A Clipy-style clipboard history manager and snippet library for Windows.",
   "main": "main.js",
@@ -16,9 +16,9 @@
   },
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win --x64",
-    "build:portable": "electron-builder --win portable --x64",
-    "rebuild": "rimraf dist && electron-builder --win --x64"
+    "build": "electron-builder --win --x64 --publish never",
+    "build:portable": "electron-builder --win portable --x64 --publish never",
+    "rebuild": "rimraf dist && electron-builder --win --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^32.2.0",

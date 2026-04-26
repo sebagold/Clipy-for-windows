@@ -4,6 +4,12 @@ All notable changes to Clippy are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.3] - 2026-04-26
+
+### Fixed
+- Pass `--publish never` to `electron-builder` so it doesn't try to upload the installer to GitHub on its own and fail for lack of `GH_TOKEN`. Uploading is now handled solely by `softprops/action-gh-release` using the workflow's built-in `GITHUB_TOKEN`.
+- Removed `continue-on-error: true` from the build step — failures fail loudly again, with `build.log` still uploaded as an artifact for diagnosis.
+
 ## [0.3.2] - 2026-04-26
 
 ### Fixed
