@@ -4,6 +4,11 @@ All notable changes to Clippy are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.5] - 2026-04-26
+
+### Fixed
+- **Auto-paste actually works in packaged builds now.** v0.3.4's `setTimeout(sendCtrlV, 150)` on the Electron side wasn't long enough once PowerShell startup time was added in. Moved the wait INSIDE PowerShell (`Start-Sleep -Milliseconds 100` after `Add-Type System.Windows.Forms`), which means by the time `SendKeys.SendWait` runs the native menu is fully closed, focus has been restored to the previous app, and WinForms is already loaded. Verified locally pasting into Notepad and a browser-based chat: target HWND matches the previously-focused window every time.
+
 ## [0.3.4] - 2026-04-26
 
 ### Fixed

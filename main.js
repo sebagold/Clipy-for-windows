@@ -214,25 +214,24 @@ function pasteText(text) {
   if (!text) return;
   suppressNextPoll = true;
   clipboard.writeText(text);
-  // 150 ms gives the native menu time to fully close so focus is restored to
-  // the original app before we inject keystrokes. 60 ms was too tight on
-  // installed builds (PowerShell startup takes ~100-200 ms by itself).
-  setTimeout(sendCtrlV, 150);
+  sendCtrlV();
 }
 
+// Dispatch Ctrl+V to the currently-focused window.
+//
+// Trick that finally made paste reliable in packaged builds: do the wait
+// INSIDE PowerShell, not on the Electron side. By the time SendKeys.SendWait
+// runs, the native menu is fully closed, focus has been restored to the app
+// the user was in, and System.Windows.Forms has been loaded.
 function sendCtrlV() {
-  // System.Windows.Forms SendKeys.SendWait is synchronous and much more
-  // reliable than WScript.Shell.SendKeys (which has known timing/focus issues
-  // on packaged builds). The Add-Type call costs ~200 ms the first time and
-  // is then cached by the .NET runtime for subsequent paste operations.
-  const cmd =
-    "Add-Type -AssemblyName System.Windows.Forms;" +
-    "[System.Windows.Forms.SendKeys]::SendWait('^v')";
-  spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', cmd], {
-    detached: true,
-    windowsHide: true,
-    stdio: 'ignore'
-  }).unref();
+  const cmd = `
+Add-Type -AssemblyName System.Windows.Forms
+Start-Sleep -Milliseconds 100
+[System.Windows.Forms.SendKeys]::SendWait('^v')
+`;
+  spawn('powershell.exe',
+    ['-NoProfile', '-NonInteractive', '-Command', cmd],
+    { detached: true, windowsHide: true, stdio: 'ignore' }).unref();
 }
 
 function clearHistory() {
