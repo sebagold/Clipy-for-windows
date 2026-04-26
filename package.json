@@ -1,6 +1,6 @@
 {
   "name": "clippy",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "A Clipy-style clipboard history manager and snippet library for Windows.",
   "main": "main.js",
@@ -49,9 +49,7 @@
       ],
       "icon": "assets/clippy.ico",
       "artifactName": "Clippy-Setup-${version}.${ext}",
-      "signAndEditExecutable": false,
-      "signtoolOptions": null,
-      "verifyUpdateCodeSignature": false
+      "signAndEditExecutable": false
     },
     "nsis": {
       "oneClick": false,

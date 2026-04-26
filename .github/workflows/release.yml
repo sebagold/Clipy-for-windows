@@ -28,6 +28,8 @@ jobs:
         run: npm run build
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          # Make electron-builder log every step so a future failure shows up in the run log.
+          DEBUG: 'electron-builder'
 
       - name: Generate SHA-256 checksums
         shell: pwsh
