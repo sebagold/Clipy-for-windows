@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to Clippy are documented here. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.3.0] - 2026-04-25
+
+### Added
+- Tray icon with native Windows context menu (`Tray.popUpContextMenu(menu, cursor)`).
+- Global hotkey (default `Ctrl + Shift + V`) shows the clipboard menu at the cursor.
+- Clipboard history with deduplication and automatic trimming (1–100 items).
+- Sections of 10 derived from the configured maximum (30 → 3 submenus, 100 → 10).
+- Snippet library: folders, full CRUD, drag-and-drop reordering, drag-into-folder.
+- Auto-paste via `WScript.Shell.SendKeys('^v')` after writing the clipboard.
+- Editable global hotkey in Preferences (live capture).
+- Launch-on-startup toggle (HKCU\Run via `app.setLoginItemSettings`).
+- "Support Clippy" menu item linking to PayPal donate.
+- NSIS installer via electron-builder (`Clippy-Setup-<version>.exe`).
+- GitHub Actions workflow for tagged releases — builds the installer, generates a SHA-256 checksum, and uploads both to the GitHub Release.
+
+### Storage
+- JSON files in `%APPDATA%\Clippy\` (`history.json`, `snippets.json`, `settings.json`).
+
+[0.3.0]: https://github.com/sebagold/Clippy-for-windows/releases/tag/v0.3.0

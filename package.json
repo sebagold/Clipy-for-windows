@@ -6,6 +6,14 @@
   "main": "main.js",
   "author": "Clippy contributors",
   "license": "MIT",
+  "homepage": "https://github.com/sebagold/Clippy-for-windows#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sebagold/Clippy-for-windows.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sebagold/Clippy-for-windows/issues"
+  },
   "scripts": {
     "start": "electron .",
     "build": "electron-builder --win --x64",
