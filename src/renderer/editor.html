@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Snippets — Clippy</title>
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .layout { display: grid; grid-template-columns: 320px 1px 1fr; height: 100vh; }
+    .sidebar { display: flex; flex-direction: column; background: var(--bg-2); }
+    .sidebar-head { padding: 22px 22px 10px; }
+    .sidebar-head .h1 { font-size: 18px; }
+    .sidebar-actions { padding: 8px 16px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sidebar-actions button { width: 100%; justify-content: center; padding: 8px; }
+    .tree { flex: 1; overflow-y: auto; padding: 4px 8px 12px; }
+    .divider-vert { background: var(--border); }
+
+    /* Tree rows */
+    .row-item {
+      padding: 6px 8px; border-radius: 6px;
+      display: flex; align-items: center; gap: 8px;
+      cursor: default;
+      transition: background .08s;
+      position: relative;
+    }
+    .row-item:hover { background: var(--hover); }
+    .row-item.selected { background: var(--accent); color: #fff; }
+    .row-item .icon { width: 16px; text-align: center; opacity: 0.85; }
+    .row-item .label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row-item .count { font-size: 11px; color: var(--fg-muted); }
+    .row-item.selected .count { color: rgba(255,255,255,0.7); }
+
+    /* Drop indicators */
+    .row-item.drop-before::before,
+    .row-item.drop-after::after {
+      content: ''; position: absolute; left: 4px; right: 4px;
+      height: 2px; background: var(--accent); border-radius: 2px;
+    }
+    .row-item.drop-before::before { top: -1px; }
+    .row-item.drop-after::after   { bottom: -1px; }
+    .row-item.drop-into { outline: 2px dashed var(--accent); outline-offset: -2px; }
+
+    .indent-1 { padding-left: 22px; }
+    .indent-2 { padding-left: 38px; }
+    .indent-3 { padding-left: 54px; }
+
+    .chevron {
+      width: 14px; text-align: center; cursor: pointer;
+      color: var(--fg-muted); font-size: 10px; transition: transform .12s;
+      user-select: none;
+    }
+    .chevron.open { transform: rotate(90deg); }
+    .chevron-spacer { width: 14px; }
+
+    /* Right pane */
+    .editor { display: flex; flex-direction: column; padding: 28px 32px; overflow: hidden; }
+    .empty-state {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      color: var(--fg-muted);
+    }
+    .empty-state .glyph { font-size: 56px; opacity: 0.35; }
+    .empty-state .heading { color: var(--fg); font-size: 17px; font-weight: 600; }
+
+    .field-label {
+      font-size: 11px; font-weight: 600; color: var(--fg-muted);
+      letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .title-input { font-size: 16px; font-weight: 600; }
+    .content-input { flex: 1; min-height: 280px; font-size: 13px; padding: 12px; line-height: 1.5; }
+
+    .actions-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+    .save-status { color: var(--accent); font-size: 12px; min-height: 18px; }
+
+    /* Tree context menu */
+    .ctxmenu {
+      position: fixed; z-index: 999;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; box-shadow: var(--shadow);
+      padding: 4px; min-width: 200px;
+      display: none;
+    }
+    .ctxmenu.open { display: block; }
+    .ctxmenu .item {
+      padding: 7px 12px; border-radius: 4px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ctxmenu .item:hover { background: var(--hover); }
+    .ctxmenu .item .gesture { color: var(--fg-subtle); font-size: 11px; margin-left: 16px; }
+    .ctxmenu .sep { height: 1px; background: var(--border); margin: 4px 6px; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="h1">Snippets</div>
+        <div class="lead">Reusable text saved in folders.</div>
+      </div>
+      <div class="sidebar-actions">
+        <button id="btn-new-folder">＋ Folder</button>
+        <button id="btn-new-snippet" class="primary">＋ Snippet</button>
+      </div>
+      <div class="tree" id="tree"></div>
+    </aside>
+
+    <div class="divider-vert"></div>
+
+    <!-- Editor -->
+    <main class="editor" id="editor-pane">
+      <div class="empty-state" id="empty-state">
+        <div class="glyph">📄</div>
+        <div class="heading">No snippet selected</div>
+        <div>Pick one from the sidebar, or press <kbd>Ctrl + N</kbd> to create one.</div>
+      </div>
+
+      <div id="editor-form" style="display:none; flex:1; flex-direction:column; min-height:0;">
+        <div class="field-label">Title</div>
+        <input id="title" type="text" class="title-input" />
+        <div class="field-label" style="margin-top:14px;">Content</div>
+        <textarea id="content" class="content-input"></textarea>
+        <div class="actions-row">
+          <span class="save-status" id="save-status"></span>
+          <div class="spacer"></div>
+          <button id="btn-delete" class="danger">Delete</button>
+          <button id="btn-save"   class="primary">Save changes</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Context menu (custom) -->
+  <div class="ctxmenu" id="ctxmenu">
+    <div class="item" data-action="rename"><span>Rename</span><span class="gesture">F2</span></div>
+    <div class="item" data-action="delete"><span>Delete</span><span class="gesture">Del</span></div>
+    <div class="sep"></div>
+    <div class="item" data-action="new-folder"><span>New folder</span><span class="gesture">Ctrl+Shift+N</span></div>
+    <div class="item" data-action="new-snippet"><span>New snippet</span><span class="gesture">Ctrl+N</span></div>
+  </div>
+
+  <script src="editor.js"></script>
+</body>
+</html>

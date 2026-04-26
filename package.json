@@ -1,0 +1,59 @@
+{
+  "name": "clippy",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A Clipy-style clipboard history manager and snippet library for Windows.",
+  "main": "main.js",
+  "author": "Clippy contributors",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "build:portable": "electron-builder --win portable --x64",
+    "rebuild": "rimraf dist && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.clippy.app",
+    "productName": "Clippy",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/clippy.ico",
+      "artifactName": "Clippy-Setup-${version}.${ext}",
+      "signAndEditExecutable": false,
+      "signtoolOptions": null,
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Clippy",
+      "uninstallDisplayName": "Clippy ${version}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

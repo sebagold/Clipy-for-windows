@@ -1,0 +1,172 @@
+/* Shared dark theme for editor + preferences. Single CSS file, no Tailwind dep. */
+
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  --bg:          #0F1115;
+  --bg-2:        #161A21;
+  --surface:     #1B2029;
+  --surface-2:   #232936;
+  --border:      #2A3140;
+  --border-2:    #354056;
+  --hover:       #232A38;
+  --selected:    #1F4FA0;
+  --accent:      #4F8EF7;
+  --accent-h:    #6BA4FA;
+  --danger:      #E11D48;
+  --danger-h:    #F43F5E;
+  --fg:          #E5E7EB;
+  --fg-muted:    #9CA3AF;
+  --fg-subtle:   #6B7280;
+  --radius:      8px;
+  --radius-sm:   6px;
+  --shadow:      0 8px 24px rgba(0,0,0,0.35);
+  font-family: 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+  user-select: none;
+}
+
+input, textarea {
+  user-select: text;
+}
+
+/* Buttons --------------------------------------------------------------- */
+button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background .12s, border-color .12s, transform .04s;
+  display: inline-flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+}
+button:hover    { background: var(--hover); border-color: var(--border-2); }
+button:active   { transform: translateY(1px); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: default; }
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+button.primary:hover { background: var(--accent-h); border-color: var(--accent-h); }
+
+button.danger {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--danger);
+}
+button.danger:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+button.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+button.ghost:hover { background: var(--hover); }
+
+/* Inputs ---------------------------------------------------------------- */
+input[type=text], input[type=number], textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color .12s, background .12s;
+  width: 100%;
+}
+input[type=text]:focus, input[type=number]:focus, textarea:focus {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+input[type=number] { text-align: right; }
+textarea { font-family: 'Cascadia Mono', Consolas, ui-monospace, monospace; resize: none; }
+
+/* Card / sections ------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.section-label {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.muted    { color: var(--fg-muted); }
+.subtle   { color: var(--fg-subtle); }
+.h1       { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.h2       { font-size: 16px; font-weight: 600; }
+.lead     { color: var(--fg-muted); font-size: 13px; }
+
+/* Custom checkbox (modern, accent color) -------------------------------- */
+.check {
+  display: inline-flex; align-items: center; gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.check input { position: absolute; opacity: 0; pointer-events: none; }
+.check .box {
+  width: 18px; height: 18px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
+  border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .12s, border-color .12s;
+}
+.check input:checked + .box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.check input:checked + .box::before {
+  content: '';
+  width: 10px; height: 6px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* Scrollbars ------------------------------------------------------------ */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-2); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Misc ------------------------------------------------------------------ */
+.divider { height: 1px; background: var(--border); margin: 12px 0; }
+.row     { display: flex; align-items: center; gap: 10px; }
+.spacer  { flex: 1; }
+kbd {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 4px;
+}

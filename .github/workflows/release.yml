@@ -1,0 +1,53 @@
+name: Build & Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write    # needed to upload the installer to the GitHub Release
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Build installer
+        run: npm run build
+        env:
+          # electron-builder talks to GitHub when GH_TOKEN is set; we just want a local
+          # build artifact and let action-gh-release handle the upload, so leave it unset.
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: clippy-installer
+          path: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.exe.blockmap
+
+      - name: Attach installer to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.exe.blockmap
+          draft: false
+          prerelease: false
+          generate_release_notes: true
