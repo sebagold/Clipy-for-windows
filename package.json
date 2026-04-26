@@ -1,6 +1,6 @@
 {
   "name": "clippy",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "description": "A Clipy-style clipboard history manager and snippet library for Windows.",
   "main": "main.js",
@@ -40,16 +40,14 @@
     ],
     "win": {
       "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
+        { "target": "nsis", "arch": ["x64"] }
       ],
       "icon": "assets/clippy.ico",
       "artifactName": "Clippy-Setup-${version}.${ext}",
-      "signAndEditExecutable": false
+      "signAndEditExecutable": false,
+      "publisherName": "Clippy",
+      "legalTrademarks": "Clippy",
+      "fileAssociations": []
     },
     "nsis": {
       "oneClick": false,
@@ -59,7 +57,10 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Clippy",
       "uninstallDisplayName": "Clippy ${version}",
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/clippy.ico",
+      "uninstallerIcon": "assets/clippy.ico",
+      "installerHeaderIcon": "assets/clippy.ico"
     }
   }
 }

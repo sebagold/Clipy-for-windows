@@ -4,6 +4,16 @@ All notable changes to Clippy are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.4] - 2026-04-26
+
+### Fixed
+- **Auto-paste**: switched `sendCtrlV` from `WScript.Shell.SendKeys` to `System.Windows.Forms.SendKeys.SendWait` (synchronous, more reliable on packaged builds) and increased the post-click delay from 60 ms to 150 ms so the native menu has time to fully close before keystrokes are injected.
+
+### Changed
+- **Installer icon**: explicitly set `nsis.installerIcon`, `nsis.uninstallerIcon` and `nsis.installerHeaderIcon` to `assets/clippy.ico` so the NSIS installer, uninstaller and header banner all show the Clippy icon (previously NSIS sometimes fell back to a generic icon).
+- **Publisher metadata**: added `win.publisherName` = `Clippy` so the .exe properties show "Clippy" instead of an empty publisher field.
+- **README**: added a section explaining the SmartScreen "unknown publisher" warning, why it appears, how to bypass it safely, and the available paths to a signed build (paid certs or SignPath.io for open source).
+
 ## [0.3.3] - 2026-04-26
 
 ### Fixed

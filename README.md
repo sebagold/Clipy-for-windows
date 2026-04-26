@@ -22,6 +22,16 @@ Get the latest Windows installer from the [Releases page](https://github.com/seb
 - **`Clippy-Setup-<version>.exe`** — NSIS installer for Windows 10 / 11 (x64), ~80 MB.
 - **`Clippy-Setup-<version>.exe.sha256`** — SHA-256 checksum of the installer above.
 
+### About the "unknown publisher" warning
+
+The installer is **not code-signed** (no Authenticode certificate), so when you launch it Windows SmartScreen will show a blue "Windows protected your PC" dialog with *Publisher: Unknown publisher*. That doesn't mean the file is dangerous — it means Microsoft can't trace the binary back to a paid certificate. You can:
+
+- Click **More info → Run anyway** to proceed.
+- Verify the SHA-256 yourself (see below) — that's a stronger guarantee than a certificate alone, because it ties the file to a specific GitHub Actions build of this repo.
+- Inspect the source: every release links to its commit; every release artefact is built by the public CI in [`.github/workflows/release.yml`](.github/workflows/release.yml).
+
+For a future signed build the project would need either a paid code-signing certificate (~US $100/year for OV, ~$300/year for EV) or to enrol with [SignPath.io](https://about.signpath.io/) which provides free signing for open-source projects.
+
 ### Verify the download (optional, recommended)
 
 After downloading both files into the same folder, run either of:

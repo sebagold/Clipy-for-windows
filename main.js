@@ -214,17 +214,25 @@ function pasteText(text) {
   if (!text) return;
   suppressNextPoll = true;
   clipboard.writeText(text);
-  // Native context menus restore foreground to the previous app on close,
-  // so SendKeys here lands in that app.
-  setTimeout(sendCtrlV, 60);
+  // 150 ms gives the native menu time to fully close so focus is restored to
+  // the original app before we inject keystrokes. 60 ms was too tight on
+  // installed builds (PowerShell startup takes ~100-200 ms by itself).
+  setTimeout(sendCtrlV, 150);
 }
 
 function sendCtrlV() {
-  // WScript.Shell.SendKeys is the simplest dependency-free way to inject Ctrl+V.
-  spawn('powershell.exe', [
-    '-NoProfile', '-WindowStyle', 'Hidden', '-Command',
-    "(New-Object -ComObject WScript.Shell).SendKeys('^v')"
-  ], { detached: true, windowsHide: true, stdio: 'ignore' }).unref();
+  // System.Windows.Forms SendKeys.SendWait is synchronous and much more
+  // reliable than WScript.Shell.SendKeys (which has known timing/focus issues
+  // on packaged builds). The Add-Type call costs ~200 ms the first time and
+  // is then cached by the .NET runtime for subsequent paste operations.
+  const cmd =
+    "Add-Type -AssemblyName System.Windows.Forms;" +
+    "[System.Windows.Forms.SendKeys]::SendWait('^v')";
+  spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', cmd], {
+    detached: true,
+    windowsHide: true,
+    stdio: 'ignore'
+  }).unref();
 }
 
 function clearHistory() {
