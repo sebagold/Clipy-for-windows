@@ -4,6 +4,15 @@ All notable changes to Clippy are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.6] - 2026-04-26
+
+### Fixed
+- **Auto-paste in installed builds**: replaced the per-paste `spawn powershell + setTimeout` with a long-lived PowerShell worker started at app launch. The worker stays open over stdin/stdout. Two commands:
+  - `fg` — run BEFORE the menu opens to capture the foreground HWND while the user's app still has focus.
+  - `paste:<hwnd>` — run on click; the worker calls `BringWindowToTop` + `SetForegroundWindow(hwnd)` to forcibly restore the original target, then `SendKeys.SendWait('^v')`. We no longer rely on Windows auto-restoring focus after the menu closes — the failure mode of v0.3.5 packaged builds.
+- **File logging**: every paste, every PS worker line and every error is mirrored to `%APPDATA%\Clippy\clippy.log`, so installed-build issues are diagnosable without a console.
+- **Window icons**: editor and preferences windows now explicitly point at `assets/clippy.ico` (previously fell back to the default Electron logo on some Windows versions).
+
 ## [0.3.5] - 2026-04-26
 
 ### Fixed
