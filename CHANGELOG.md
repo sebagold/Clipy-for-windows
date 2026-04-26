@@ -4,6 +4,11 @@ All notable changes to Clippy are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.2] - 2026-04-26
+
+### Fixed
+- Release workflow: tee build output to `build.log` and upload it as a `build-log` artifact so failures are diagnosable without a GitHub token. Added a diagnostics step that prints versions of node/npm/electron/electron-builder and relevant env vars.
+
 ## [0.3.1] - 2026-04-26
 
 ### Fixed

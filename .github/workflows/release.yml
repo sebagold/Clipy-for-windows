@@ -24,12 +24,41 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Diagnostics (versions + tooling)
+        shell: pwsh
+        run: |
+          node --version
+          npm --version
+          npx --no-install electron-builder --version
+          Write-Host "--- electron version ---"
+          npx --no-install electron --version
+          Write-Host "--- env ---"
+          Get-ChildItem Env: | Where-Object { $_.Name -match 'CSC|GH_|GITHUB_|ELECTRON' } | Format-Table -AutoSize
+
       - name: Build installer
-        run: npm run build
+        shell: pwsh
+        run: |
+          # Tee stdout/stderr to build.log so failures are downloadable as artifacts.
+          npm run build 2>&1 | Tee-Object -FilePath build.log
+        continue-on-error: true
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-          # Make electron-builder log every step so a future failure shows up in the run log.
           DEBUG: 'electron-builder'
+
+      - name: Upload build log (always, even on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+
+      - name: Fail if build did not produce an installer
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'dist/*.exe')) {
+            Write-Error "No installer produced. See build-log artifact."
+            exit 1
+          }
 
       - name: Generate SHA-256 checksums
         shell: pwsh
