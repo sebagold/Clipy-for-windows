@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Clippy are documented here. The format is based on
+All notable changes to Clipy are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -10,8 +10,8 @@ All notable changes to Clippy are documented here. The format is based on
 - **Auto-paste in installed builds**: replaced the per-paste `spawn powershell + setTimeout` with a long-lived PowerShell worker started at app launch. The worker stays open over stdin/stdout. Two commands:
   - `fg` — run BEFORE the menu opens to capture the foreground HWND while the user's app still has focus.
   - `paste:<hwnd>` — run on click; the worker calls `BringWindowToTop` + `SetForegroundWindow(hwnd)` to forcibly restore the original target, then `SendKeys.SendWait('^v')`. We no longer rely on Windows auto-restoring focus after the menu closes — the failure mode of v0.3.5 packaged builds.
-- **File logging**: every paste, every PS worker line and every error is mirrored to `%APPDATA%\Clippy\clippy.log`, so installed-build issues are diagnosable without a console.
-- **Window icons**: editor and preferences windows now explicitly point at `assets/clippy.ico` (previously fell back to the default Electron logo on some Windows versions).
+- **File logging**: every paste, every PS worker line and every error is mirrored to `%APPDATA%\Clipy\clipy.log`, so installed-build issues are diagnosable without a console.
+- **Window icons**: editor and preferences windows now explicitly point at `assets/clipy.ico` (previously fell back to the default Electron logo on some Windows versions).
 
 ## [0.3.5] - 2026-04-26
 
@@ -24,8 +24,8 @@ All notable changes to Clippy are documented here. The format is based on
 - **Auto-paste**: switched `sendCtrlV` from `WScript.Shell.SendKeys` to `System.Windows.Forms.SendKeys.SendWait` (synchronous, more reliable on packaged builds) and increased the post-click delay from 60 ms to 150 ms so the native menu has time to fully close before keystrokes are injected.
 
 ### Changed
-- **Installer icon**: explicitly set `nsis.installerIcon`, `nsis.uninstallerIcon` and `nsis.installerHeaderIcon` to `assets/clippy.ico` so the NSIS installer, uninstaller and header banner all show the Clippy icon (previously NSIS sometimes fell back to a generic icon).
-- **Publisher metadata**: added `win.publisherName` = `Clippy` so the .exe properties show "Clippy" instead of an empty publisher field.
+- **Installer icon**: explicitly set `nsis.installerIcon`, `nsis.uninstallerIcon` and `nsis.installerHeaderIcon` to `assets/clipy.ico` so the NSIS installer, uninstaller and header banner all show the Clipy icon (previously NSIS sometimes fell back to a generic icon).
+- **Publisher metadata**: added `win.publisherName` = `Clipy` so the .exe properties show "Clipy" instead of an empty publisher field.
 - **README**: added a section explaining the SmartScreen "unknown publisher" warning, why it appears, how to bypass it safely, and the available paths to a signed build (paid certs or SignPath.io for open source).
 
 ## [0.3.3] - 2026-04-26
@@ -55,11 +55,11 @@ All notable changes to Clippy are documented here. The format is based on
 - Auto-paste via `WScript.Shell.SendKeys('^v')` after writing the clipboard.
 - Editable global hotkey in Preferences (live capture).
 - Launch-on-startup toggle (HKCU\Run via `app.setLoginItemSettings`).
-- "Support Clippy" menu item linking to PayPal donate.
-- NSIS installer via electron-builder (`Clippy-Setup-<version>.exe`).
+- "Support Clipy" menu item linking to PayPal donate.
+- NSIS installer via electron-builder (`Clipy-Setup-<version>.exe`).
 - GitHub Actions workflow for tagged releases — builds the installer, generates a SHA-256 checksum, and uploads both to the GitHub Release.
 
 ### Storage
-- JSON files in `%APPDATA%\Clippy\` (`history.json`, `snippets.json`, `settings.json`).
+- JSON files in `%APPDATA%\Clipy\` (`history.json`, `snippets.json`, `settings.json`).
 
-[0.3.0]: https://github.com/sebagold/Clippy-for-windows/releases/tag/v0.3.0
+[0.3.0]: https://github.com/sebagold/Clipy-for-windows/releases/tag/v0.3.0

@@ -1,7 +1,7 @@
 // Preload — exposes a small typed-ish surface to renderers.
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('clippy', {
+contextBridge.exposeInMainWorld('clipy', {
   // Snippets
   getSnippets:    ()                       => ipcRenderer.invoke('get-snippets'),
   addFolder:      (parentId, name)         => ipcRenderer.invoke('snippets:add-folder',    parentId, name),

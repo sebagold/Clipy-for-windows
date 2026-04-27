@@ -7,7 +7,7 @@ let capturing = false;
 
 init();
 async function init() {
-  current = await window.clippy.getSettings();
+  current = await window.clipy.getSettings();
   $('#max-items').value         = current.maxItems;
   $('#autostart').checked       = !!current.autostart;
   pendingHotkey                 = current.hotkey;
@@ -102,6 +102,6 @@ async function save() {
     autostart: $('#autostart').checked,
     hotkey:    pendingHotkey
   };
-  await window.clippy.saveSettings(partial);
+  await window.clipy.saveSettings(partial);
   window.close();
 }

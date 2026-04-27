@@ -1,4 +1,4 @@
-// Clippy — Electron main process.
+// Clipy — Electron main process.
 // Tray icon, global hotkey, native context menu at cursor, clipboard polling,
 // JSON persistence and IPC handlers for the editor / preferences renderers.
 
@@ -12,7 +12,7 @@ const { spawn } = require('child_process');
 // Replace with your own PayPal link / sponsor URL.
 const DONATE_URL = 'https://paypal.me/sgold12';
 
-// Single-instance lock so a second clippy.exe just dies instead of stacking trays.
+// Single-instance lock so a second clipy.exe just dies instead of stacking trays.
 if (!app.requestSingleInstanceLock()) {
   app.quit();
   return;
@@ -28,7 +28,7 @@ const userData = app.getPath('userData');
 const HISTORY_PATH  = path.join(userData, 'history.json');
 const SNIPPETS_PATH = path.join(userData, 'snippets.json');
 const SETTINGS_PATH = path.join(userData, 'settings.json');
-const LOG_PATH      = path.join(userData, 'clippy.log');
+const LOG_PATH      = path.join(userData, 'clipy.log');
 
 let history  = { items: [] };
 let snippets = { folders: [], snippets: [] }; // flat lists with parentId / folderId
@@ -45,7 +45,7 @@ let pollTimer;
 let editorWin = null;
 let prefsWin  = null;
 
-// Logger that mirrors to stdout AND to %APPDATA%\Clippy\clippy.log so installed
+// Logger that mirrors to stdout AND to %APPDATA%\Clipy\clipy.log so installed
 // builds (with no console attached) leave a paper trail.
 function log(...args) {
   const line = `[${new Date().toISOString()}] ${args.map(a => typeof a === 'string' ? a : JSON.stringify(a)).join(' ')}`;
@@ -309,8 +309,8 @@ function buildClipyTemplate() {
   tpl.push({ label: 'Edit snippets…',    click: openEditor });
   tpl.push({ label: 'Preferences…',      click: openPreferences });
   tpl.push({ type: 'separator' });
-  tpl.push({ label: 'Support Clippy ♥',  click: () => shell.openExternal(DONATE_URL) });
-  tpl.push({ label: 'Quit Clippy',       click: () => app.quit() });
+  tpl.push({ label: 'Support Clipy ♥',  click: () => shell.openExternal(DONATE_URL) });
+  tpl.push({ label: 'Quit Clipy',       click: () => app.quit() });
 
   return tpl;
 }
@@ -395,8 +395,8 @@ function clearHistory() {
 // ---- Tray ------------------------------------------------------------------
 
 function createTray() {
-  tray = new Tray(path.join(__dirname, 'assets/clippy.ico'));
-  tray.setToolTip('Clippy — ' + settings.hotkey.replace(/Control/g, 'Ctrl'));
+  tray = new Tray(path.join(__dirname, 'assets/clipy.ico'));
+  tray.setToolTip('Clipy — ' + settings.hotkey.replace(/Control/g, 'Ctrl'));
 
   const menu = Menu.buildFromTemplate([
     { label: 'Show clipboard menu',   click: showClipyMenu },
@@ -404,8 +404,8 @@ function createTray() {
     { label: 'Edit snippets…',        click: openEditor },
     { label: 'Preferences…',          click: openPreferences },
     { type: 'separator' },
-    { label: 'Support Clippy ♥',      click: () => shell.openExternal(DONATE_URL) },
-    { label: 'Quit Clippy',           click: () => app.quit() }
+    { label: 'Support Clipy ♥',      click: () => shell.openExternal(DONATE_URL) },
+    { label: 'Quit Clipy',           click: () => app.quit() }
   ]);
   tray.setContextMenu(menu);
   tray.on('click', () => { showClipyMenu(); });
@@ -421,7 +421,7 @@ function registerHotkey() {
   } catch (e) {
     log('Hotkey register threw:', e.message);
   }
-  if (tray) tray.setToolTip('Clippy — ' + settings.hotkey.replace(/Control/g, 'Ctrl'));
+  if (tray) tray.setToolTip('Clipy — ' + settings.hotkey.replace(/Control/g, 'Ctrl'));
 }
 
 // ---- Windows ---------------------------------------------------------------
@@ -431,10 +431,10 @@ function openEditor() {
   editorWin = new BrowserWindow({
     width: 980, height: 660,
     minWidth: 720, minHeight: 480,
-    title: 'Snippets — Clippy',
+    title: 'Snippets — Clipy',
     backgroundColor: '#0F1115',
     autoHideMenuBar: true,
-    icon: path.join(__dirname, 'assets/clippy.ico'),
+    icon: path.join(__dirname, 'assets/clipy.ico'),
     webPreferences: {
       preload:          path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -450,10 +450,10 @@ function openPreferences() {
   prefsWin = new BrowserWindow({
     width: 560, height: 520,
     resizable: false, maximizable: false,
-    title: 'Preferences — Clippy',
+    title: 'Preferences — Clipy',
     backgroundColor: '#0F1115',
     autoHideMenuBar: true,
-    icon: path.join(__dirname, 'assets/clippy.ico'),
+    icon: path.join(__dirname, 'assets/clipy.ico'),
     webPreferences: {
       preload:          path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -566,7 +566,7 @@ ipcMain.handle('save-settings', (_e, partial) => {
 
 app.whenReady().then(() => {
   loadAll();
-  log(`Clippy ${app.getVersion()} starting, userData=${userData}`);
+  log(`Clipy ${app.getVersion()} starting, userData=${userData}`);
   app.setLoginItemSettings({ openAtLogin: settings.autostart });
   nativeTheme.themeSource = 'dark';
   startPsWorker();

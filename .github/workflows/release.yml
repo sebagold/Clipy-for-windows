@@ -60,7 +60,7 @@ jobs:
       - name: Upload artifacts (always)
         uses: actions/upload-artifact@v4
         with:
-          name: clippy-installer
+          name: clipy-installer
           path: |
             dist/*.exe
             dist/*.exe.sha256

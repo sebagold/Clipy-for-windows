@@ -12,7 +12,7 @@ let ctxNode    = null;           // node target of context menu
 // ---- Bootstrap -------------------------------------------------------------
 init();
 async function init() {
-  snippets = await window.clippy.getSnippets();
+  snippets = await window.clipy.getSnippets();
   // Expand all top-level folders by default for first-run friendliness.
   snippets.folders.filter(f => f.parentId == null).forEach(f => expanded.add(f.id));
   render();
@@ -189,7 +189,7 @@ async function saveCurrent() {
   if (sel?.kind !== 'snippet') return;
   const title   = $('#title').value;
   const content = $('#content').value;
-  snippets = await window.clippy.updateSnippet(sel.snippet.id, title, content);
+  snippets = await window.clipy.updateSnippet(sel.snippet.id, title, content);
   flashSaved();
   render();
 }
@@ -207,7 +207,7 @@ async function newFolder() {
   const name = await modalPrompt('New folder', '');
   if (!name) return;
   const parentId = parentForInsertion();
-  snippets = await window.clippy.addFolder(parentId, name);
+  snippets = await window.clipy.addFolder(parentId, name);
   if (parentId) expanded.add(parentId);
   // Select the freshly created folder.
   const newFolder = [...snippets.folders].sort((a,b)=>b.id-a.id).find(f => f.name === name.trim() && f.parentId === (parentId ?? null));
@@ -217,7 +217,7 @@ async function newFolder() {
 
 async function newSnippet() {
   const parentId = parentForInsertion();
-  snippets = await window.clippy.addSnippet(parentId, 'Untitled snippet', '');
+  snippets = await window.clipy.addSnippet(parentId, 'Untitled snippet', '');
   if (parentId) expanded.add(parentId);
   const last = [...snippets.snippets].sort((a,b)=>b.id-a.id)[0];
   selectedId = 's-' + last.id;
@@ -239,10 +239,10 @@ async function deleteSelected() {
   if (sel.kind === 'folder') {
     const ok = confirm(`Delete "${sel.folder.name}" and everything inside?`);
     if (!ok) return;
-    snippets = await window.clippy.deleteFolder(sel.folder.id);
+    snippets = await window.clipy.deleteFolder(sel.folder.id);
     selectedId = null;
   } else {
-    snippets = await window.clippy.deleteSnippet(sel.snippet.id);
+    snippets = await window.clipy.deleteSnippet(sel.snippet.id);
     selectedId = null;
   }
   render();
@@ -254,7 +254,7 @@ async function renameSelected() {
   if (sel.kind === 'folder') {
     const name = await modalPrompt('Rename folder', sel.folder.name);
     if (!name) return;
-    snippets = await window.clippy.renameFolder(sel.folder.id, name);
+    snippets = await window.clipy.renameFolder(sel.folder.id, name);
     render();
   } else {
     $('#title').focus();
@@ -358,9 +358,9 @@ async function onDrop(e) {
   }
 
   if (dragId.startsWith('f-')) {
-    snippets = await window.clippy.moveFolder(+dragId.slice(2), newParentId);
+    snippets = await window.clipy.moveFolder(+dragId.slice(2), newParentId);
   } else {
-    snippets = await window.clippy.moveSnippet(+dragId.slice(2), newParentId);
+    snippets = await window.clipy.moveSnippet(+dragId.slice(2), newParentId);
   }
   dragId = null;
   render();
